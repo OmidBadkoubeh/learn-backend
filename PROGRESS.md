@@ -10,7 +10,7 @@
 ## Current Status & Quick Resume
 - **Active Phase:** Phase 1: Core Architecture & Request Pipeline
 - **Active Topic:** 1.1 Modular Encapsulation & Dependency Injection
-- **Current Project / Drill:** Ready to initialize
+- **Current Project / Drill:** Phase 1.1 - Modular Encapsulation & DI Container
 - **Next Up:** Deep-dive into NestJS DI vs React Context, build first encapsulated module
 
 ---
@@ -25,7 +25,7 @@
 ### Phase 1: Core Architecture & Request Pipeline
 *Bridging component trees & hooks to singleton containers & pipeline execution.*
 
-- [ ] **1.1 Modular Encapsulation & Dependency Injection**
+- [-] **1.1 Modular Encapsulation & Dependency Injection**
   - *Frontend Analogy:* React Context / Zustand vs NestJS singleton IoC container.
   - *Key Concepts:* `@Module()`, `providers`, `exports`, `imports`, constructor DI (`private readonly`), provider scopes (Singleton vs Request).
 - [ ] **1.2 Request-Response Lifecycle & Pipeline**
