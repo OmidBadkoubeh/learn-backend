@@ -1,0 +1,55 @@
+{
+  "version": "0.2.0",
+  "configurations": [
+    {
+      "type": "node",
+      "request": "launch",
+      "name": "NestJS: Debug App",
+      "runtimeExecutable": "npm",
+      "runtimeArgs": ["run", "start:debug"],
+      "console": "integratedTerminal",
+      "restart": true,
+      "port": 9229,
+      "autoAttachChildProcesses": true
+    },
+    {
+      "type": "node",
+      "request": "attach",
+      "name": "NestJS: Attach (Port 9229)",
+      "port": 9229,
+      "restart": true,
+      "skipFiles": ["<node_modules>/**"]
+    },
+    {
+      "type": "node",
+      "request": "launch",
+      "name": "Vitest: Debug Current Test",
+      "autoAttachChildProcesses": true,
+      "skipFiles": ["<node_modules>/**"],
+      "program": "${workspaceRoot}/node_modules/vitest/vitest.mjs",
+      "args": ["run", "${relativeFile}"],
+      "smartStep": true,
+      "console": "integratedTerminal"
+    },
+    {
+      "type": "node",
+      "request": "launch",
+      "name": "Vitest: Run All Tests",
+      "autoAttachChildProcesses": true,
+      "skipFiles": ["<node_modules>/**"],
+      "program": "${workspaceRoot}/node_modules/vitest/vitest.mjs",
+      "args": ["run"],
+      "console": "integratedTerminal"
+    },
+    {
+      "type": "node",
+      "request": "launch",
+      "name": "Vitest: Run E2E Tests",
+      "autoAttachChildProcesses": true,
+      "skipFiles": ["<node_modules>/**"],
+      "program": "${workspaceRoot}/node_modules/vitest/vitest.mjs",
+      "args": ["run", "--config", "./vitest.config.e2e.ts"],
+      "console": "integratedTerminal"
+    }
+  ]
+}

@@ -1,0 +1,65 @@
+[
+  {
+    "label": "NestJS: Start Dev (Watch)",
+    "command": "bun",
+    "args": ["run", "start:dev"],
+    "use_new_terminal": false,
+    "allow_concurrent_runs": false
+  },
+  {
+    "label": "NestJS: Start Debug",
+    "command": "bun",
+    "args": ["run", "start:debug"],
+    "use_new_terminal": false,
+    "allow_concurrent_runs": false
+  },
+  {
+    "label": "NestJS: Build",
+    "command": "bun",
+    "args": ["run", "build"],
+    "use_new_terminal": false,
+    "allow_concurrent_runs": false
+  },
+  {
+    "label": "Vitest: Run Tests",
+    "command": "bun",
+    "args": ["run", "test"],
+    "use_new_terminal": false,
+    "allow_concurrent_runs": false
+  },
+  {
+    "label": "Vitest: Watch Tests",
+    "command": "bun",
+    "args": ["run", "test:watch"],
+    "use_new_terminal": false,
+    "allow_concurrent_runs": false
+  },
+  {
+    "label": "Vitest: Run E2E Tests",
+    "command": "bun",
+    "args": ["run", "test:e2e"],
+    "use_new_terminal": false,
+    "allow_concurrent_runs": false
+  },
+  {
+    "label": "Oxlint: Lint",
+    "command": "bun",
+    "args": ["run", "lint"],
+    "use_new_terminal": false,
+    "allow_concurrent_runs": false
+  },
+  {
+    "label": "Oxfmt: Format",
+    "command": "bun",
+    "args": ["run", "format"],
+    "use_new_terminal": false,
+    "allow_concurrent_runs": false
+  },
+  {
+    "label": "Oxfmt: Check",
+    "command": "bun",
+    "args": ["run", "format:check"],
+    "use_new_terminal": false,
+    "allow_concurrent_runs": false
+  }
+]

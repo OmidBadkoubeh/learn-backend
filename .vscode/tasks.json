@@ -1,0 +1,84 @@
+{
+  "version": "2.0.0",
+  "tasks": [
+    {
+      "type": "npm",
+      "script": "start:dev",
+      "label": "NestJS: Start Dev (Watch)",
+      "isBackground": true,
+      "problemMatcher": {
+        "owner": "typescript",
+        "fileLocation": ["relative", "${workspaceFolder}"],
+        "pattern": {
+          "regexp": "^([^\\s].*)\\((\\d+|\\d+,\\d+|\\d+,\\d+,\\d+,\\d+)\\):\\s+(error|warning|info)\\s+(TS\\d+)\\s*:\\s*(.*)$",
+          "file": 1,
+          "location": 2,
+          "severity": 3,
+          "code": 4,
+          "message": 5
+        },
+        "background": {
+          "activeOnStart": true,
+          "beginsPattern": "Starting Nest application\\.\\.\\.",
+          "endsPattern": "Nest application successfully started"
+        }
+      }
+    },
+    {
+      "type": "npm",
+      "script": "build",
+      "label": "NestJS: Build",
+      "group": {
+        "kind": "build",
+        "isDefault": true
+      },
+      "problemMatcher": ["$tsc"]
+    },
+    {
+      "type": "npm",
+      "script": "lint",
+      "label": "Oxlint: Lint",
+      "group": {
+        "kind": "test",
+        "isDefault": false
+      },
+      "problemMatcher": []
+    },
+    {
+      "type": "npm",
+      "script": "format",
+      "label": "Oxfmt: Format",
+      "problemMatcher": []
+    },
+    {
+      "type": "npm",
+      "script": "format:check",
+      "label": "Oxfmt: Check",
+      "problemMatcher": []
+    },
+    {
+      "type": "npm",
+      "script": "test",
+      "label": "Vitest: Run Tests",
+      "group": {
+        "kind": "test",
+        "isDefault": true
+      },
+      "problemMatcher": []
+    },
+    {
+      "type": "npm",
+      "script": "test:watch",
+      "label": "Vitest: Watch Tests",
+      "isBackground": true,
+      "problemMatcher": []
+    },
+    {
+      "type": "npm",
+      "script": "test:e2e",
+      "label": "Vitest: Run E2E Tests",
+      "group": "test",
+      "problemMatcher": []
+    }
+  ]
+}
