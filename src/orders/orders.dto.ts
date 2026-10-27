@@ -7,3 +7,9 @@ export class OrderDto {
   amount!: number;
   createdAt!: string;
 }
+
+export class CreateOrderDto {
+  userId!: string;
+  item!: string;
+  amount!: number;
+}

@@ -1,10 +1,10 @@
 {
-  "auto_install_extensions": {
-    "oxc": true
-  },
   "format_on_save": "on",
   "inlay_hints": {
-    "enabled": true
+    "enabled": true,
+    "show_type_hints": false,
+    "show_value_hints": false,
+    "show_other_hints": false
   },
   "file_scan_exclusions": [
     "**/node_modules",

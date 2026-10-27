@@ -15,7 +15,7 @@ describe('OrdersService', () => {
     const module = await Test.createTestingModule({
       providers: [
         OrdersService,
-        { provide: UsersService, useValue: mockUsersService }, // Override DI token!
+        { provide: UsersService, useValue: mockUsersService },
       ],
     }).compile();
 
