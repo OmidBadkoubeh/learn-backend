@@ -1,4 +1,8 @@
 {
+  "auto_install_extensions": {
+    "oxc": true
+  },
+  "format_on_save": "on",
   "inlay_hints": {
     "enabled": true
   },
@@ -51,24 +55,77 @@
   },
   "languages": {
     "TypeScript": {
-      "language_servers": ["vtsls", "oxlint", "!typescript-language-server"],
+      "language_servers": [
+        "oxfmt",
+        "vtsls",
+        "oxlint",
+        "!typescript-language-server"
+      ],
       "format_on_save": "on",
       "prettier": {
         "allowed": false
       },
+      "code_actions_on_format": {
+        "source.organizeImports": true,
+        "source.fixAll.oxc": true
+      },
       "formatter": [
+        {
+          "code_action": "source.organizeImports"
+        },
+        {
+          "code_action": "source.fixAll.oxc"
+        },
         {
           "language_server": {
             "name": "oxfmt"
           }
         },
         {
-          "code_action": "source.fixAll.oxc"
+          "external": {
+            "command": "bunx",
+            "arguments": ["oxfmt", "--stdin-filepath", "{buffer_path}"]
+          }
         }
       ]
     },
     "JavaScript": {
-      "language_servers": ["vtsls", "oxlint", "!typescript-language-server"],
+      "language_servers": [
+        "oxfmt",
+        "vtsls",
+        "oxlint",
+        "!typescript-language-server"
+      ],
+      "format_on_save": "on",
+      "prettier": {
+        "allowed": false
+      },
+      "code_actions_on_format": {
+        "source.organizeImports": true,
+        "source.fixAll.oxc": true
+      },
+      "formatter": [
+        {
+          "code_action": "source.organizeImports"
+        },
+        {
+          "code_action": "source.fixAll.oxc"
+        },
+        {
+          "language_server": {
+            "name": "oxfmt"
+          }
+        },
+        {
+          "external": {
+            "command": "bunx",
+            "arguments": ["oxfmt", "--stdin-filepath", "{buffer_path}"]
+          }
+        }
+      ]
+    },
+    "JSON": {
+      "language_servers": ["oxfmt", "..."],
       "format_on_save": "on",
       "prettier": {
         "allowed": false
@@ -80,24 +137,15 @@
           }
         },
         {
-          "code_action": "source.fixAll.oxc"
-        }
-      ]
-    },
-    "JSON": {
-      "format_on_save": "on",
-      "prettier": {
-        "allowed": false
-      },
-      "formatter": [
-        {
-          "language_server": {
-            "name": "oxfmt"
+          "external": {
+            "command": "bunx",
+            "arguments": ["oxfmt", "--stdin-filepath", "{buffer_path}"]
           }
         }
       ]
     },
     "JSONC": {
+      "language_servers": ["oxfmt", "..."],
       "format_on_save": "on",
       "prettier": {
         "allowed": false
@@ -106,6 +154,12 @@
         {
           "language_server": {
             "name": "oxfmt"
+          }
+        },
+        {
+          "external": {
+            "command": "bunx",
+            "arguments": ["oxfmt", "--stdin-filepath", "{buffer_path}"]
           }
         }
       ]
@@ -114,6 +168,7 @@
       "format_on_save": "off"
     },
     "YAML": {
+      "language_servers": ["oxfmt", "..."],
       "format_on_save": "on",
       "prettier": {
         "allowed": false
@@ -122,6 +177,12 @@
         {
           "language_server": {
             "name": "oxfmt"
+          }
+        },
+        {
+          "external": {
+            "command": "bunx",
+            "arguments": ["oxfmt", "--stdin-filepath", "{buffer_path}"]
           }
         }
       ]
