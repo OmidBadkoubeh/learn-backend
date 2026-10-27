@@ -3,15 +3,15 @@
 **Engineer:** Senior Frontend Engineer (React / Next.js / TypeScript)  
 **Target:** Production-Grade NestJS & Backend Systems Architecture  
 **Started:** 2026-10-25  
-**Last Updated:** 2026-10-25  
+**Last Updated:** 2026-10-27  
 
 ---
 
 ## Current Status & Quick Resume
 - **Active Phase:** Phase 1: Core Architecture & Request Pipeline
-- **Active Topic:** 1.1 Modular Encapsulation & Dependency Injection
-- **Current Project / Drill:** Phase 1.1 - Modular Encapsulation & DI Container
-- **Next Up:** Deep-dive into NestJS DI vs React Context, build first encapsulated module
+- **Active Topic:** 1.2 Request-Response Lifecycle & Pipeline
+- **Current Project / Drill:** Adding Controllers, Routing, and HTTP Exception handling
+- **Next Up:** Build OrdersController with route decorators, handle HTTP exceptions, and trace the request lifecycle
 
 ---
 
@@ -25,7 +25,7 @@
 ### Phase 1: Core Architecture & Request Pipeline
 *Bridging component trees & hooks to singleton containers & pipeline execution.*
 
-- [-] **1.1 Modular Encapsulation & Dependency Injection**
+- [x] **1.1 Modular Encapsulation & Dependency Injection**
   - *Frontend Analogy:* React Context / Zustand vs NestJS singleton IoC container.
   - *Key Concepts:* `@Module()`, `providers`, `exports`, `imports`, constructor DI (`private readonly`), provider scopes (Singleton vs Request).
 - [ ] **1.2 Request-Response Lifecycle & Pipeline**
@@ -91,3 +91,10 @@
 - **Frontend Analogy Mastered:** Mental model established for bridging React/Next.js paradigms to NestJS enterprise patterns.
 - **Code Delivered / Reviewed:** PROGRESS.md curriculum ledger established.
 - **Next Session Objective:** Begin Phase 1.1: Modular Encapsulation & Dependency Injection (Core NestJS IoC vs React Context).
+
+### [2026-10-27] - Phase 1.1: Modular Encapsulation & DI Mastered
+- **Focus:** Cross-module encapsulation, Inversion of Control (IoC), and provider substitution in unit tests.
+- **Frontend Analogy Mastered:** React Context / Zustand vs. NestJS Singleton IoC container. Realized interfaces erase at runtime while Nest relies on class tokens and reflect-metadata.
+- **Code Delivered / Reviewed:** `UsersModule` (exported `UsersService`), `OrdersModule` (imported `UsersModule`), `OrdersService` constructor injection, and Vitest DI unit testing.
+- **Key Realizations / Gotchas:** Unexported providers cause bootstrap-time DI container failure. Raw `Error` triggers 500s instead of semantic HTTP exceptions (`NotFoundException`). DTOs need classes for runtime reflection.
+- **Next Session Objective:** Phase 1.2 & 1.3: Add `OrdersController`, convert DTOs to classes, and handle HTTP Exception filters.
