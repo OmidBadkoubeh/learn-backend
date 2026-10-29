@@ -3,15 +3,15 @@
 **Engineer:** Senior Frontend Engineer (React / Next.js / TypeScript)  
 **Target:** Production-Grade NestJS & Backend Systems Architecture  
 **Started:** 2026-10-25  
-**Last Updated:** 2026-10-27  
+**Last Updated:** 2026-10-29  
 
 ---
 
 ## Current Status & Quick Resume
 - **Active Phase:** Phase 1: Core Architecture & Request Pipeline
-- **Active Topic:** 1.2 Request-Response Lifecycle & Pipeline
-- **Current Project / Drill:** Adding Controllers, Routing, and HTTP Exception handling
-- **Next Up:** Build OrdersController with route decorators, handle HTTP exceptions, and trace the request lifecycle
+- **Active Topic:** 1.4 Error Normalization & Domain Exceptions
+- **Current Project / Drill:** Custom Exception Filters and Global Error Normalization
+- **Next Up:** Build an enterprise Exception Filter to normalize error response envelopes and handle unhandled runtime errors
 
 ---
 
@@ -28,10 +28,10 @@
 - [x] **1.1 Modular Encapsulation & Dependency Injection**
   - *Frontend Analogy:* React Context / Zustand vs NestJS singleton IoC container.
   - *Key Concepts:* `@Module()`, `providers`, `exports`, `imports`, constructor DI (`private readonly`), provider scopes (Singleton vs Request).
-- [ ] **1.2 Request-Response Lifecycle & Pipeline**
+- [x] **1.2 Request-Response Lifecycle & Pipeline**
   - *Frontend Analogy:* Route handlers / Middleware vs Stage-based execution.
   - *Key Concepts:* Middleware ➔ Guards ➔ Interceptors (Pre) ➔ Pipes ➔ Controller/Service ➔ Interceptors (Post) ➔ Exception Filters.
-- [ ] **1.3 DTO Contracts & Runtime Validation**
+- [x] **1.3 DTO Contracts & Runtime Validation**
   - *Frontend Analogy:* Zod form schemas vs `class-validator` + `class-transformer`.
   - *Key Concepts:* Dedicated request/response DTOs, `@Type()` transforms, `ValidationPipe({ whitelist, forbidNonWhitelisted, transform })`.
 - [ ] **1.4 Error Normalization & Domain Exceptions**
@@ -98,3 +98,10 @@
 - **Code Delivered / Reviewed:** `UsersModule` (exported `UsersService`), `OrdersModule` (imported `UsersModule`), `OrdersService` constructor injection, and Vitest DI unit testing.
 - **Key Realizations / Gotchas:** Unexported providers cause bootstrap-time DI container failure. Raw `Error` triggers 500s instead of semantic HTTP exceptions (`NotFoundException`). DTOs need classes for runtime reflection.
 - **Next Session Objective:** Phase 1.2 & 1.3: Add `OrdersController`, convert DTOs to classes, and handle HTTP Exception filters.
+
+### [2026-10-28] - Phase 1.2 & 1.3: Controllers & Runtime Validation Mastered
+- **Focus:** `OrdersController`, DTO class conversion, `class-validator` decorators, and global `ValidationPipe`.
+- **Frontend Analogy Mastered:** Zod object schema validation vs Decorator-driven class validation with automated pipeline short-circuiting.
+- **Code Delivered / Reviewed:** `OrdersController` (`POST /orders`), `CreateOrderDto` with `@IsString`, `@IsNotEmpty`, `@IsNumber`, `@IsPositive`, and `ValidationPipe` with `{ whitelist: true, forbidNonWhitelisted: true, transform: true }`.
+- **Key Realizations / Gotchas:** `app.useGlobalPipes()` in `main.ts` does not auto-bind in E2E tests without `APP_PIPE` or manual fixture config. `forbidNonWhitelisted: true` is essential to prevent Mass Assignment vulnerabilities.
+- **Next Session Objective:** Phase 1.4: Error Normalization & Domain Exception Filters (`@Catch()`).
