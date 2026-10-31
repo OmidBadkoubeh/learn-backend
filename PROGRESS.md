@@ -25,13 +25,13 @@
 ### Phase 1: Core Architecture & Request Pipeline
 *Bridging component trees & hooks to singleton containers & pipeline execution.*
 
-- [x] **1.1 Modular Encapsulation & Dependency Injection**
+- [x] **1.1 Modular Encapsulation & Dependency Injection** — [Lesson Doc](docs/lessons/1.1-modular-encapsulation-and-di.md)
   - *Frontend Analogy:* React Context / Zustand vs NestJS singleton IoC container.
   - *Key Concepts:* `@Module()`, `providers`, `exports`, `imports`, constructor DI (`private readonly`), provider scopes (Singleton vs Request).
-- [x] **1.2 Request-Response Lifecycle & Pipeline**
+- [x] **1.2 Request-Response Lifecycle & Pipeline** — [Lesson Doc](docs/lessons/1.2-request-response-lifecycle-and-routing.md)
   - *Frontend Analogy:* Route handlers / Middleware vs Stage-based execution.
   - *Key Concepts:* Middleware ➔ Guards ➔ Interceptors (Pre) ➔ Pipes ➔ Controller/Service ➔ Interceptors (Post) ➔ Exception Filters.
-- [x] **1.3 DTO Contracts & Runtime Validation**
+- [x] **1.3 DTO Contracts & Runtime Validation** — [Lesson Doc](docs/lessons/1.3-dto-contracts-and-runtime-validation.md)
   - *Frontend Analogy:* Zod form schemas vs `class-validator` + `class-transformer`.
   - *Key Concepts:* Dedicated request/response DTOs, `@Type()` transforms, `ValidationPipe({ whitelist, forbidNonWhitelisted, transform })`.
 - [ ] **1.4 Error Normalization & Domain Exceptions**
